@@ -1,0 +1,27 @@
+{
+  "name": "catat-tps-kelurahan",
+  "version": "1.0.0",
+  "description": "Sistem informasi pencatatan kapasitas kontainer TPS kelurahan dan laporan pengosongan truk armroll dengan Node.js, Express, dan MySQL.",
+  "main": "src/server.js",
+  "scripts": {
+    "start": "node src/server.js",
+    "test": "node --test tests/polaKontainerTps.test.js",
+    "check": "node --check src/server.js && node --check src/store/tpsStore.js && node --check src/utils/polaKontainerTps.js && node --check public/app.js && node --check tests/polaKontainerTps.test.js"
+  },
+  "keywords": [
+    "nodejs",
+    "express",
+    "mysql",
+    "tps",
+    "kelurahan",
+    "crud"
+  ],
+  "author": "Fauzan Aidil Luthfi",
+  "license": "MIT",
+  "dependencies": {
+    "express": "^4.21.2"
+  },
+  "optionalDependencies": {
+    "mysql2": "^3.11.3"
+  }
+}
