@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pantau Kontainer TPS Kelurahan | Catat TPS Harjosari I</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="kepala-tps">
+    <div class="wadah baris-kepala">
+      <div>
+        <p class="label-unit">Unit Kebersihan Kelurahan Harjosari I</p>
+        <h1>Pencatatan Kapasitas Kontainer TPS</h1>
+      </div>
+      <nav aria-label="Navigasi bagian">
+        <ul class="nav-tautan">
+          <li><a href="#ringkasan-tps">Ringkasan</a></li>
+          <li><a href="#daftar-kontainer">Kontainer</a></li>
+          <li><a href="#form-pengosongan">Lapor Angkut</a></li>
+          <li><a href="#riwayat-pengosongan">Riwayat Truk</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wadah konten-tps">
+    <div id="pemberitahuan" class="pesan-banner tersembunyi" role="status" aria-live="polite"></div>
+
+    <section id="ringkasan-tps" class="pita-metrik" aria-label="Ringkasan status TPS">
+      <article class="kartu-metrik">
+        <p class="judul-metrik">Total Kontainer Aktif</p>
+        <p id="angka-total-kontainer" class="nilai-metrik">0</p>
+        <p id="mode-penyimpanan" class="ket-metrik">Memeriksa sumber data...</p>
+      </article>
+      <article class="kartu-metrik metrik-kritis">
+        <p class="judul-metrik">Kontainer Penuh Kritis (&ge; 85%)</p>
+        <p id="angka-kritis" class="nilai-metrik">0</p>
+        <p class="ket-metrik">Prioritas penjemputan truk armroll</p>
+      </article>
+      <article class="kartu-metrik metrik-siap">
+        <p class="judul-metrik">Siap Angkut (70% sampai 84%)</p>
+        <p id="angka-siap" class="nilai-metrik">0</p>
+        <p class="ket-metrik">Dijadwalkan pada shift berikutnya</p>
+      </article>
+    </section>
+
+    <section id="daftar-kontainer" class="kartu-panel" aria-labelledby="judul-daftar-kontainer">
+      <div class="kepala-panel">
+        <div>
+          <h2 id="judul-daftar-kontainer">Status Kapasitas Kontainer TPS</h2>
+          <p class="subjudul-panel">Persentase isi dan ambang angkut dihitung otomatis dari kode jenis wadah.</p>
+        </div>
+        <div class="alat-filter">
+          <label for="filter-ambang">Saring Ambang</label>
+          <select id="filter-ambang">
+            <option value="">Semua Status</option>
+            <option value="Penuh Kritis">Penuh Kritis</option>
+            <option value="Siap Angkut">Siap Angkut</option>
+            <option value="Normal">Normal</option>
+          </select>
+        </div>
+      </div>
+
+      <div id="wadah-kontainer" class="daftar-kartu-kontainer" aria-live="polite">
+        <p class="keadaan-muat">Memuat data kapasitas kontainer TPS...</p>
+      </div>
+    </section>
+
+    <div class="kolom-ganda">
+      <section id="form-pengosongan" class="kartu-panel" aria-labelledby="judul-lapor-angkut">
+        <h2 id="judul-lapor-angkut">Catat Pengosongan Truk Armroll</h2>
+        <p class="subjudul-panel">Mencatat riwayat pengangkutan sekaligus mengatur ulang volume terisi kontainer menjadi 0 liter.</p>
+
+        <form id="formulir-angkut" class="formulir-tps">
+          <div class="grup-isian">
+            <label for="pilih-kontainer-angkut">Kontainer yang Diangkut</label>
+            <select id="pilih-kontainer-angkut" required>
+              <option value="">Pilih kontainer TPS</option>
+            </select>
+          </div>
+
+          <div class="baris-dua-kolom">
+            <div class="grup-isian">
+              <label for="plat-truk">Nomor Polisi Truk</label>
+              <input id="plat-truk" type="text" placeholder="Contoh: BK 8412 XY" maxlength="20" required>
+            </div>
+            <div class="grup-isian">
+              <label for="nama-sopir">Nama Sopir Bertugas</label>
+              <input id="nama-sopir" type="text" placeholder="Contoh: Syahrul Ramadhan" maxlength="80" required>
+            </div>
+          </div>
+
+          <div class="grup-isian">
+            <label for="keterangan-angkut">Tujuan / Keterangan Pengosongan</label>
+            <input id="keterangan-angkut" type="text" placeholder="Contoh: Diangkut ke TPA Terjun" maxlength="200">
+          </div>
+
+          <button type="submit" class="tombol-primer">Simpan Laporan Pengosongan</button>
+        </form>
+      </section>
+
+      <section class="kartu-panel" aria-labelledby="judul-tambah-kontainer">
+        <h2 id="judul-tambah-kontainer">Daftarkan Kontainer TPS Baru</h2>
+        <p class="subjudul-panel">Gunakan kode resmi ARM-10 (10.000 L), ORG-06 (6.000 L), atau B3-KCL (500 L).</p>
+
+        <form id="formulir-kontainer" class="formulir-tps">
+          <div class="baris-dua-kolom">
+            <div class="grup-isian">
+              <label for="kode-kontainer">Kode Unit TPS</label>
+              <input id="kode-kontainer" type="text" placeholder="Contoh: TPS-HRJ-05" maxlength="24" required>
+            </div>
+            <div class="grup-isian">
+              <label for="kode-jenis">Kode Jenis Wadah</label>
+              <select id="kode-jenis" required>
+                <option value="ARM-10">ARM-10 (Armroll 10.000 L)</option>
+                <option value="ORG-06">ORG-06 (Organik 6.000 L)</option>
+                <option value="B3-KCL">B3-KCL (Wadah B3 500 L)</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="grup-isian">
+            <label for="lokasi-tps">Lokasi Titik TPS</label>
+            <input id="lokasi-tps" type="text" placeholder="Contoh: Jl. Bajak II Dekat Jembatan" maxlength="140" required>
+          </div>
+
+          <div class="baris-dua-kolom">
+            <div class="grup-isian">
+              <label for="volume-awal">Perkiraan Isi Awal (Liter)</label>
+              <input id="volume-awal" type="number" min="0" max="10000" value="0" required>
+            </div>
+            <div class="grup-isian">
+              <label for="catatan-petugas">Catatan Petugas</label>
+              <input id="catatan-petugas" type="text" placeholder="Opsional" maxlength="200">
+            </div>
+          </div>
+
+          <button type="submit" class="tombol-sekunder">Tambahkan Unit Kontainer</button>
+        </form>
+      </section>
+    </div>
+
+    <section id="riwayat-pengosongan" class="kartu-panel" aria-labelledby="judul-riwayat">
+      <h2 id="judul-riwayat">Riwayat Pengosongan Truk Pengangkut</h2>
+      <div id="wadah-riwayat" aria-live="polite">
+        <p class="keadaan-muat">Memuat riwayat pengangkutan...</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="kaki-tps">
+    <div class="wadah">
+      <p>Catat TPS Kelurahan Harjosari I. Pemantauan kapasitas wadah dan penjadwalan pengosongan truk armroll.</p>
+    </div>
+  </footer>
+
+  <script src="app.js" defer></script>
+</body>
+</html>

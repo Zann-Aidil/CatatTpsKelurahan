@@ -1,0 +1,111 @@
+{
+  "info": {
+    "name": "Catat TPS Kelurahan API",
+    "description": "Koleksi pengujian endpoint REST API pencatatan kapasitas kontainer TPS dan laporan pengosongan truk armroll.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Cek Kesehatan dan Pola Kode",
+      "request": {
+        "method": "GET",
+        "url": {
+          "raw": "{{baseUrl}}/api/kesehatan",
+          "host": ["{{baseUrl}}"],
+          "path": ["api", "kesehatan"]
+        }
+      }
+    },
+    {
+      "name": "Daftar Semua Kontainer TPS",
+      "request": {
+        "method": "GET",
+        "url": {
+          "raw": "{{baseUrl}}/api/kontainer",
+          "host": ["{{baseUrl}}"],
+          "path": ["api", "kontainer"]
+        }
+      }
+    },
+    {
+      "name": "Tambah Kontainer TPS Baru",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"kode_kontainer\": \"TPS-HRJ-05\",\n  \"lokasi_tps\": \"Jl. Bajak II Dekat Jembatan\",\n  \"kode_jenis\": \"ORG-06\",\n  \"volume_terisi_liter\": 2100,\n  \"catatan_petugas\": \"Penempatan baru minggu ini\"\n}"
+        },
+        "url": {
+          "raw": "{{baseUrl}}/api/kontainer",
+          "host": ["{{baseUrl}}"],
+          "path": ["api", "kontainer"]
+        }
+      }
+    },
+    {
+      "name": "Perbarui Volume Kontainer",
+      "request": {
+        "method": "PATCH",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"volume_terisi_liter\": 7800,\n  \"catatan_petugas\": \"Pengukuran sore hari\"\n}"
+        },
+        "url": {
+          "raw": "{{baseUrl}}/api/kontainer/1/isi",
+          "host": ["{{baseUrl}}"],
+          "path": ["api", "kontainer", "1", "isi"]
+        }
+      }
+    },
+    {
+      "name": "Catat Pengosongan Truk Armroll",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"plat_truk\": \"BK 8412 XY\",\n  \"nama_sopir\": \"Syahrul Ramadhan\",\n  \"keterangan\": \"Diangkut ke TPA Terjun\"\n}"
+        },
+        "url": {
+          "raw": "{{baseUrl}}/api/kontainer/1/kosongkan",
+          "host": ["{{baseUrl}}"],
+          "path": ["api", "kontainer", "1", "kosongkan"]
+        }
+      }
+    },
+    {
+      "name": "Daftar Riwayat Pengosongan",
+      "request": {
+        "method": "GET",
+        "url": {
+          "raw": "{{baseUrl}}/api/pengosongan",
+          "host": ["{{baseUrl}}"],
+          "path": ["api", "pengosongan"]
+        }
+      }
+    }
+  ],
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:3000"
+    }
+  ]
+}

@@ -1,0 +1,24 @@
+services:
+  mysql:
+    image: mysql:8.0
+    environment:
+      MYSQL_ROOT_PASSWORD: tps_root_password
+      MYSQL_DATABASE: db_tps_kelurahan
+    ports:
+      - "3306:3306"
+    volumes:
+      - ./sql/skema_tps.sql:/docker-entrypoint-initdb.d/skema_tps.sql:ro
+
+  app:
+    build: .
+    ports:
+      - "3000:3000"
+    environment:
+      PORT: 3000
+      TPS_DB_HOST: mysql
+      TPS_DB_PORT: 3306
+      TPS_DB_NAME: db_tps_kelurahan
+      TPS_DB_USER: root
+      TPS_DB_PASS: tps_root_password
+    depends_on:
+      - mysql
