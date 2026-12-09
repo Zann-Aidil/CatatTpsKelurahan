@@ -41,4 +41,4 @@ npm test
 
 ## Lisensi
 
-Proyek ini menggunakan [Apache License 2.0](LICENSE).
+Proyek ini menggunakan [BSD 2-Clause "Simplified" License](LICENSE).

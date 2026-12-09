@@ -17,7 +17,7 @@
     "crud"
   ],
   "author": "Fauzan Aidil Luthfi",
-  "license": "Apache-2.0",
+  "license": "BSD-2-Clause",
   "dependencies": {
     "express": "^4.21.2"
   },
