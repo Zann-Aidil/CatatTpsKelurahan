@@ -41,4 +41,4 @@ npm test
 
 ## Lisensi
 
-Proyek ini menggunakan [MIT License](LICENSE), hak cipta (c) 2026 Fauzan Aidil Luthfi.
+Proyek ini menggunakan [Apache License 2.0](LICENSE).
